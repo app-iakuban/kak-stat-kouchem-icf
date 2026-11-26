@@ -19,11 +19,33 @@ gtag('set','url_passthrough',true);
 gtag('set','ads_data_redaction',true);
 </script>
 <!-- CookieHub CMP (домен iakuban.com, код 57650153) — до всех остальных скриптов -->
-<script src="https://cdn.cookiehub.eu/c2/57650153.js"></script>
+<!-- С 10.10.2026 CookieHub грузится через наш домен: /cookiehub/ проксирует nginx landings к cdn.cookiehub.eu.
+ CDN CookieHub на Bunny, россиянам он иногда отдаёт узел Datacamp, который ТСПУ рвёт после 16 КБ:
+ баннера нет, GA4 и Метрика не стартуют. Не загрузился с нашего домена — запасной путь на CDN.
+ load() только через iakCookiehubStart: без CookieHub страница не падает (SEO/operations/2026-10-10_cookiehub_ru_delivery.md). -->
+<script src="/cookiehub/c2/57650153.js"></script>
+<script>
+(function(){
+ var CDN='https://cdn.cookiehub.eu',own=!!window.cookiehub,opts=null,done=false;
+ function fix(){
+  var h=window.__cookiehub,p=location.origin+'/cookiehub',k=['css','assets','dist','cdn'];
+  if(!own||!h)return;
+  for(var i=0;i<k.length;i++){if(typeof h[k[i]]==='string'&&h[k[i]].indexOf(CDN)===0)h[k[i]]=p+h[k[i]].slice(CDN.length);}
+ }
+ function go(){
+  var c=window.cookiehub;
+  if(done||!opts||!c||typeof c.load!=='function')return;
+  done=true;fix();
+  try{c.load(opts);}catch(e){}
+ }
+ window.iakCookiehubStart=function(o){opts=o||{};go();};
+ if(!own){var s=document.createElement('script');s.src=CDN+'/c2/57650153.js';s.onload=go;document.head.appendChild(s);}
+})();
+</script>
 <script type="text/javascript">
 document.addEventListener("DOMContentLoaded", function(event) {
  var cpm = {};
- window.cookiehub.load(cpm);
+ window.iakCookiehubStart(cpm);
 });
 </script>
 <!-- Google Analytics (GA4) G-Y2D060K2Z4 + Google Ads AW-17650633966 -->
@@ -42,7 +64,7 @@ gtag('config','AW-17650633966');
  (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
  ym(109783359,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
 </script>
-<title>Как стать коучем ICF: уровни ACC, PCC, MCC, стоимость и сроки</title>
+<title>Как стать коучем ICF: сертификат коуча, уровни ACC, PCC, MCC и сроки</title>
 <meta name="description" content="Пошаговый гайд, как стать коучем ICF: уровни ACC, PCC и MCC, требования по часам обучения и практики, два пути к квалификации, стоимость и реалистичные сроки. Данные coachingfederation.org, 2026.">
 <meta property="og:title" content="Как стать коучем ICF: путь от обучения до квалификации">
 <meta property="og:description" content="Уровни ACC, PCC и MCC, требования по часам, два пути подачи заявки, стоимость обучения и пошлин, реалистичные сроки. Гид от коуча PCC ICF с 2 500+ часами практики.">
@@ -131,7 +153,7 @@ gtag('config','AW-17650633966');
  },
  {
  "@type": "Question",
- "name": "Чем квалификация ICF отличается от сертификата школы?",
+ "name": "Чем сертификат коуча отличается от квалификации ICF?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Сертификат школы подтверждает, что вы прошли обучение в конкретной организации. Квалификация ICF (ACC, PCC или MCC) — персональное звание в международном реестре: его выдаёт сама федерация после проверки обучения, часов практики, менторинга и экзамена. Компании и клиенты в 140+ странах проверяют коуча именно по реестру ICF."
@@ -182,7 +204,7 @@ gtag('config','AW-17650633966');
  "name": "С чего начать, если я никогда не учился коучингу?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Начните с бесплатной программы «Профессия коуч»: три видео-урока о структуре коуч-сессии, запись демо-сессии с разбором и живой онлайн-тренинг, где вы проводите первую сессию сами. После неё станет понятно, ваша ли это профессия, — и тогда имеет смысл выбирать аккредитованную ICF программу обучения (Level 1) и планировать путь к ACC. Как проходит сама сессия — разобрали в гиде о структуре коуч-сессии."
+ "text": "Начните с бесплатного курса «Введение в коучинг»: три видео-урока о структуре коуч-сессии и запись демо-сессии с разбором. После него станет понятнее, ваша ли это профессия, — и тогда имеет смысл выбирать аккредитованную ICF программу обучения (Level 1) и планировать путь к ACC. Как проходит сама сессия — разобрали в гиде о структуре коуч-сессии."
  }
  }
  ]
@@ -488,6 +510,8 @@ gtag('config','AW-17650633966');
  .offer-card li{position:relative;padding-left:26px;font-size:15px;line-height:1.55;color:var(--ink-soft)}
  .offer-card li::before{content:'';position:absolute;left:0;top:6px;width:9px;height:9px;border-radius:50%;background:var(--grad)}
  .offer-card li b{color:#fff;font-weight:500}
+ .offer-card li a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+ .btn-lg{text-align:center}
  .offer-card .btn{margin-top:auto}
  .offer-card .after{font-size:13.5px;line-height:1.55;color:var(--ink-dim);margin-top:16px}
  .offer-next{background:var(--dark-2);border:1px solid rgba(255,255,255,.09);border-radius:24px;
@@ -725,7 +749,7 @@ gtag('config','AW-17650633966');
             <div class="ih-dd-panel">
               <div class="ih-dd-menu" role="menu">
           <a href="https://iakuban.com/coaching-from-zero/">Введение в коучинг</a>
-          <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
+          <a href="https://iakuban.com/coaching-as-a-business/">Коучинг для жизни и бизнеса</a>
           <a href="https://iakuban.com/icf-level-1/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
           <a href="https://iakuban.com/icf-level-2/">Продвинутая программа<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
           <a href="https://iakuban.com/mentor-coaching-essentials/">Основы менторинга<span class="ih-dd-hint">аккредитация ICF, CCE</span></a>
@@ -733,7 +757,7 @@ gtag('config','AW-17650633966');
             </div>
           </div>
           <a class="ih-link" href="https://iakuban.com/about/">О нас</a>
-        <a class="ih-btn-cta" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83%20%C2%AB%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D1%8F%20%D0%BA%D0%BE%D1%83%D1%87%C2%BB.%20%D0%9C%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%B4%3A%20SITE-ICFPATH" target="_blank" rel="noopener">Начать бесплатно</a>
+        <a class="ih-btn-cta" href="https://iakuban.com/coaching-session?src=SITE-ICFPATH" target="_blank" rel="noopener">Сессия с коучем</a>
         </nav>
         <button class="ih-burger" type="button" aria-label="Меню" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
       </div>
@@ -742,13 +766,13 @@ gtag('config','AW-17650633966');
           <button class="ih-m-btn" type="button" aria-expanded="false">Академия <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="ih-m-sub">
           <a href="https://iakuban.com/coaching-from-zero/">Введение в коучинг</a>
-          <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
+          <a href="https://iakuban.com/coaching-as-a-business/">Коучинг для жизни и бизнеса</a>
           <a href="https://iakuban.com/icf-level-1/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
           <a href="https://iakuban.com/icf-level-2/">Продвинутая программа<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
           <a href="https://iakuban.com/mentor-coaching-essentials/">Основы менторинга<span class="ih-dd-hint">аккредитация ICF, CCE</span></a>
           </div>
           <a href="https://iakuban.com/about/">О нас</a>
-        <a class="ih-btn-cta" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83%20%C2%AB%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D1%8F%20%D0%BA%D0%BE%D1%83%D1%87%C2%BB.%20%D0%9C%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%B4%3A%20SITE-ICFPATH" target="_blank" rel="noopener">Начать бесплатно</a>
+        <a class="ih-btn-cta" href="https://iakuban.com/coaching-session?src=SITE-ICFPATH" target="_blank" rel="noopener">Сессия с коучем</a>
         </div>
       </div>
     </div>
@@ -856,13 +880,36 @@ gtag('config','AW-17650633966');
    Схема воронки ПК: Marketing/scenarios/pk_funnel_entry.md */
 (function(){
   var TG = 'https://t.me/iakuban_team';
+  /* Вход платформы в «Коучинг для жизни и бизнеса» (08.11.2026): кнопки ведут на
+     iakuban.com/kpzh?src=<КОД>, он сразу открывает канал потока. Чтобы атрибуция
+     не терялась, к таким ссылкам дописываем код визита (v=) и UTM первого захода,
+     /kpzh пишет их в pk_entry_clicks. Marketing/scenarios/pk_funnel_entry.md */
+  var KPZH = 'https://iakuban.com/kpzh';
 
   function get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
   function set(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
 
   // источник запоминаем на первой странице визита: дальше по сайту query теряется
-  if(/[?&](utm_|gclid|yclid|gad_|fbclid)/.test(location.search) && !get('ihLeadSrc')){
+  if(/[?&](utm_|gclid|yclid|gad_|fbclid|ref=)/.test(location.search) && !get('ihLeadSrc')){
     set('ihLeadSrc', location.search.slice(1));
+  }
+
+  /* Первое касание (09.11.2026): тот же ключ и формат, что у chat-widget.js и
+     Nuxt (lib/firstTouch.ts) — sessionStorage = вход вкладки, localStorage =
+     самый первый вход браузера. Формы лендингов шлют оба в POST /leads/landing,
+     клик в Telegram — в HEAD-пинг (ft_ref, ft_land): лид пишет через неделю,
+     а откуда он пришёл впервые, видно в access-логе рядом с кодом.
+     Канал раскладывает бэкенд (traffic_channel.py) и lead_watch.py. */
+  var FT = 'iakuban_first_touch';
+  var ftNow = JSON.stringify({referrer: String(document.referrer || '').slice(0, 500),
+    landing_url: String(location.href).slice(0, 500), at: new Date().toISOString()});
+  try { if(!sessionStorage.getItem(FT)) sessionStorage.setItem(FT, ftNow); } catch(e){}
+  try { if(!localStorage.getItem(FT)) localStorage.setItem(FT, ftNow); } catch(e){}
+  function firstTouch(){
+    var t = null;
+    try { t = JSON.parse(localStorage.getItem(FT) || 'null'); } catch(e){}
+    if(!t){ try { t = JSON.parse(sessionStorage.getItem(FT) || 'null'); } catch(e){} }
+    return t || JSON.parse(ftNow);
   }
 
   var code = get('ihLeadCode');
@@ -885,16 +932,33 @@ gtag('config','AW-17650633966');
         links[i].href = u.origin + u.pathname + '?text=' + encodeURIComponent(t + '\n\n' + label + code);
       }catch(e){}
     }
+    var first = new URLSearchParams(get('ihLeadSrc') || '');
+    var kp = document.querySelectorAll('a[href^="' + KPZH + '"]');
+    for(var k=0;k<kp.length;k++){
+      try{
+        var ku = new URL(kp[k].href);
+        if(ku.searchParams.get('v')) continue;
+        ku.searchParams.set('v', code);
+        first.forEach(function(val, key){
+          if(key.indexOf('utm_') === 0 && !ku.searchParams.get(key)) ku.searchParams.set(key, val);
+        });
+        kp[k].href = ku.toString();
+      }catch(e){}
+    }
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate);
   else decorate();
 
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href^="https://t.me/"]');
+    var a = e.target.closest && e.target.closest('a[href^="https://t.me/"],a[href^="' + KPZH + '"]');
     if(!a) return;
     var q = 'ihlc=' + code +
       '&src=' + encodeURIComponent(get('ihLeadSrc') || '') +
       '&ref=' + encodeURIComponent(document.referrer || '');
+    var ft = firstTouch();
+    q += '&ft_ref=' + encodeURIComponent(String(ft.referrer || '').slice(0, 200)) +
+      '&ft_land=' + encodeURIComponent(String(ft.landing_url || '').slice(0, 300)) +
+      '&ft_at=' + encodeURIComponent(String(ft.at || '').slice(0, 10));
     try { fetch(location.pathname + '?' + q, {method:'HEAD', keepalive:true, cache:'no-store'}); } catch(err){}
     try { gtag('event','tg_lead_code',{'lead_code': code, 'transport_type':'beacon'}); } catch(err){}
   }, true);
@@ -904,7 +968,7 @@ gtag('config','AW-17650633966');
      и тот же виджет работает и здесь, и на страницах платформы. Подключение
      живёт в шапке, потому что она уже разъезжается по всем лендингам одной
      командой и другого общего блока у статики нет. -->
-<script src="https://iakuban.com/chat-widget.js?v=20260908-1" defer></script>
+<script src="https://iakuban.com/chat-widget.js?v=20261119-1" defer></script>
 <!-- IH-HEADER:END -->
 
 <main>
@@ -920,8 +984,8 @@ gtag('config','AW-17650633966');
  <p class="eyebrow">Гайд академии · путь в профессию · обновлено 7 сентября 2026</p>
  <h1>Как стать коучем по стандартам ICF: путь от обучения до <span class="grad">квалификации</span></h1>
  <p class="sub">Полная карта пути: <b>уровни ACC, PCC и MCC</b>, требования по часам обучения и практики, два пути подачи заявки, стоимость и реалистичные сроки. Все цифры взяты из документов ICF, август 2026.</p>
- <a class="btn btn-lg" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83%20%C2%AB%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D1%8F%20%D0%BA%D0%BE%D1%83%D1%87%C2%BB.%20%D0%9C%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%B4%3A%20SITE-ICFPATH" target="_blank" rel="noopener">Начать бесплатно</a>
- <p class="cta-note">Начать можно с бесплатной программы «Профессия коуч»: 3 видео-урока и живой онлайн-тренинг, где вы проводите свою первую сессию. <b>Бесплатно, в Telegram.</b></p>
+ <a class="btn btn-lg" href="https://iakuban.com/intro?src=SITE-ICFPATH" target="_blank" rel="noopener">Записаться на встречу с коучем</a>
+ <p class="cta-note">Бесплатная встреча с коучем академии: расскажете о своём опыте и вместе посмотрите, какая программа обучения вам подойдёт. Время выберете сами на странице записи.</p>
  </div>
  <div class="photo-wrap">
  <div class="photo-clip">
@@ -978,7 +1042,7 @@ gtag('config','AW-17650633966');
 <section class="what" id="icf">
  <div class="wrap">
  <p class="sec-eyebrow">Основа</p>
- <h2 class="sec-title">Что такое ICF и что такое квалификация ICF</h2>
+ <h2 class="sec-title">Сертификат коуча и квалификация ICF: что есть что</h2>
  <div class="what-grid">
  <div class="what-main">
  <div class="def-card">
@@ -986,7 +1050,7 @@ gtag('config','AW-17650633966');
  <p><b>ICF (International Coaching Federation)</b> — крупнейшая международная федерация коучей: она задаёт стандарт профессии через компетенции и этический кодекс ICF, аккредитует обучающие программы и присваивает коучам персональные звания — <b>квалификация</b>.</p>
  </div>
  <p>Профессия коуча ни в одной стране не лицензируется государством, поэтому роль «знака качества» в ней выполняет именно ICF. Федерация работает с 1995 года, объединяет десятки тысяч коучей более чем в 140 странах и ведёт <b>открытый реестр</b>: любой клиент или работодатель может проверить в нём статус конкретного коуча.</p>
- <p>Важно разделять два документа. <b>Сертификат школы</b> подтверждает, что вы прошли обучение в конкретной организации, — его выдаёт сама школа. <b>Квалификация ICF</b> — персональное звание, которое присваивает федерация после независимой проверки: часов обучения, часов практики, менторинга и экзамена. Школа не присваивает квалификацию, федерация не проводит обучение: путь к званию всегда складывается из этих двух частей.</p>
+ <p>Важно разделять два документа. <b>Сертификат коуча</b>, который выдаёт школа, подтверждает, что вы прошли обучение в конкретной организации. <b>Квалификация ICF</b> — персональное звание, которое присваивает федерация после независимой проверки: часов обучения, часов практики, менторинга и экзамена. Школа не присваивает квалификацию, федерация не проводит обучение: путь к званию всегда складывается из этих двух частей.</p>
  <p>В основе стандарта лежат <b>8 ключевых компетенций коуча</b> (ICF Core Competencies, разработаны и опубликованы ICF): от этической практики и коучингового мышления до активного слушания и содействия росту клиента. По ним построены аккредитованные программы, по ним же оценивают сессии на сертификации — так навык остаётся измеримым, а звание сравнимым между странами и школами.</p>
  <p>Стать коучем по стандартам ICF значит пройти обучение, набрать практику и получить своё звание в реестре федерации. Дальше разбираем весь путь по шагам: уровни, требования, деньги и сроки.</p>
  </div>
@@ -1109,7 +1173,7 @@ gtag('config','AW-17650633966');
  <div class="stage-num">01</div>
  <div class="stage-card">
  <h3>Попробуйте профессию на себе <span class="time">1–2 недели</span></h3>
- <p>До того как платить за обучение, проверьте главное: подходит ли вам сама работа коуча. Посмотрите, как устроена настоящая сессия, проведите одну сами в учебном формате и оцените ощущения. Для этого достаточно бесплатных материалов — например, программы «Профессия коуч» с живым тренингом, где первую сессию вы проводите под присмотром.</p>
+ <p>До того как платить за обучение, проверьте главное: подходит ли вам сама работа коуча. Посмотрите, как устроена настоящая сессия, проведите одну сами в учебном формате и оцените ощущения. Для этого достаточно бесплатных шагов: в курсе <a href="https://iakuban.com/coaching-from-zero/">«Введение в коучинг»</a> есть запись настоящей сессии с разбором, а на <a href="https://iakuban.com/coaching-session?src=SITE-ICFPATH">сессии с коучем академии</a> вы побываете в роли клиента.</p>
  <p class="stage-q"><b>Результат шага:</b> честный ответ себе, хотите ли вы этим заниматься ближайшие годы.</p>
  </div>
  </div>
@@ -1297,7 +1361,7 @@ gtag('config','AW-17650633966');
  <span class="tm-time">Годы 2–3</span>
  <div class="tm-what">
  <div class="t">Рост до PCC</div>
- <p>500 часов практики набираются за полтора-два года регулярной работы. Образование добирается программой уровня Level 2 (125 часов), заявка идёт по Level 2 path. PCC к третьему году практики это сильная, но достижимая траектория.</p>
+ <p>500 часов практики набираются за полтора-два года регулярной работы. Образование добирается программой уровня Level 2 (126 часов), заявка идёт по Level 2 path. PCC к третьему году практики это сильная, но достижимая траектория.</p>
  </div>
  </div>
  </div>
@@ -1376,28 +1440,28 @@ gtag('config','AW-17650633966');
  <h2 class="sec-title">Первый шаг бесплатный: попробуйте профессию до того, как платить за обучение</h2>
  <div class="offer-grid">
  <div class="offer-card">
- <h3>Программа «Профессия коуч»</h3>
- <p class="free">Бесплатно <small>проходит в Telegram</small></p>
+ <h3>Встреча с коучем академии</h3>
+ <p class="free">Бесплатно <small>60 минут в Zoom</small></p>
  <ul>
- <li><b>Урок 1. Основы коучинга:</b> структура сессии по этапам + PDF-схема для печати</li>
- <li><b>Урок 2. Демонстрационная сессия:</b> запись настоящей сессии с разбором</li>
- <li><b>Урок 3. Пять принципов коучинга:</b> позиция коуча, на которой держится работа</li>
- <li><b>Живой онлайн-тренинг с Алексеем Якубаном:</b> вы проводите свою первую сессию и получаете обратную связь</li>
- <li><b>Сертификат академии</b> о прохождении вводного курса коучинга</li>
+ <li><b>Ваш маршрут:</b> расскажете о своём опыте и цели, а коуч поможет понять, с какой программы начать</li>
+ <li><b>Вопросы об обучении:</b> формат, расписание и путь к квалификации ICF</li>
+ <li><b>Видео-уроки:</b> структура сессии, PDF-схема и запись демо-сессии есть в бесплатном курсе <a href="https://iakuban.com/coaching-from-zero/">«Введение в коучинг»</a>, за него академия выдаёт сертификат о прохождении вводного курса</li>
+ <li><b>Сессия со своим запросом:</b> побывать в роли клиента можно на бесплатной <a href="https://iakuban.com/coaching-session?src=SITE-ICFPATH">сессии с коучем</a></li>
+ <li><b>Программа «Коучинг для жизни и бизнеса»:</b> групповой день в Zoom 5 декабря, 11:00–16:00 по Москве. Участие стоит 10&nbsp;000&nbsp;₽ (100&nbsp;€ или 100&nbsp;$). <a href="https://iakuban.com/coaching-for-life-and-business/?src=SITE-ICFPATH">Подробнее о программе</a></li>
  </ul>
- <a class="btn btn-lg" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83%20%C2%AB%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D1%8F%20%D0%BA%D0%BE%D1%83%D1%87%C2%BB.%20%D0%9C%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%B4%3A%20SITE-ICFPATH" target="_blank" rel="noopener">Получить бесплатный доступ</a>
- <p class="after">Кнопка откроет Telegram с готовым сообщением. Отправьте его, и команда академии пришлёт доступ к урокам и приглашение на живой тренинг.</p>
+ <a class="btn btn-lg" href="https://iakuban.com/intro?src=SITE-ICFPATH" target="_blank" rel="noopener">Записаться на встречу с коучем</a>
+ <p class="after">Кнопка откроет страницу записи. Выберите удобное свободное время.</p>
  </div>
  <div class="offer-next">
  <h3>Готовы идти к квалификации?</h3>
  <p class="n-sub">Обе программы академии аккредитованы ICF, выпускники подают заявку по короткому Level path.</p>
  <div class="prog">
  <p class="p-t">К званию ACC</p>
- <p><a href="https://iakuban.com/icf-level-1/">Программа Level 1 «Магия и наука коучинга»</a>: 75 часов за 3 месяца, менторинг и подготовка к экзамену внутри, первые клиенты появляются во время обучения.</p>
+ <p><a href="https://iakuban.com/icf-level-1/">«Магия и наука коучинга»</a>: аккредитация ICF, Level&nbsp;1. 75 часов за 3 месяца, менторинг и подготовка к экзамену внутри, первые клиенты появляются во время обучения.</p>
  </div>
  <div class="prog">
  <p class="p-t">К званию PCC</p>
- <p><a href="https://iakuban.com/icf-level-2/">Программа Level 2 «Путь Алхимика»</a>: 125 часов за 7 месяцев, работа на глубине с менторами PCC и MCC.</p>
+ <p><a href="https://iakuban.com/icf-level-2/">«Путь Алхимика»</a>: аккредитация ICF, Level&nbsp;2. 126 часов за 7 месяцев, работа на глубине с менторами PCC и MCC.</p>
  </div>
  <p class="accr"><b>Iakuban Coaching Academy</b> — аккредитованная ICF организация: программы закрывают требования по коуч-образованию для получения квалификации ICF.</p>
  </div>
@@ -1417,7 +1481,7 @@ gtag('config','AW-17650633966');
  <p class="role">Коуч PCC ICF · основатель Iakuban Coaching Academy</p>
  <p>2&nbsp;500+ часов коучинговой практики. Прошёл описанный в гайде путь сам, от первого обучения до звания PCC, и провёл по нему сотни студентов академии. Основал Iakuban Coaching Academy и маркетплейс коучей iakuban.com.</p>
  <div class="lead-facts">
- <div class="lead-fact"><div class="v">PCC ICF</div><div class="l">действующая сертификация</div></div>
+ <div class="lead-fact"><div class="v">PCC ICF</div><div class="l">действующая квалификация</div></div>
  <div class="lead-fact"><div class="v">2&nbsp;500+</div><div class="l">часов практики</div></div>
  <div class="lead-fact"><div class="v">63</div><div class="l">видеоистории выпускников</div></div>
  </div>
@@ -1446,7 +1510,7 @@ gtag('config','AW-17650633966');
  <p>Основная статья расходов это обучение: аккредитованные программы уровня Level 1 на русскоязычном рынке стоят примерно <b>от 1 500 до 6 500 €</b>. Дальше пошлина ICF за заявку на ACC: $175–325 по Level 1 path (против $475–625 по Portfolio path). Членство ICF необязательно и стоит $270 в год; для членов пошлина ниже на $150. Экзамен входит в пошлину заявки.</p>
  </details>
  <details>
- <summary>Чем квалификация ICF отличается от сертификата школы?</summary>
+ <summary>Чем сертификат коуча отличается от квалификации ICF?</summary>
  <p>Сертификат школы подтверждает, что вы прошли обучение в конкретной организации. <b>Квалификация ICF (ACC, PCC или MCC)</b> — персональное звание в международном реестре: его выдаёт сама федерация после проверки обучения, часов практики, менторинга и экзамена. Компании и клиенты в 140+ странах проверяют коуча именно по реестру ICF.</p>
  </details>
  <details>
@@ -1471,7 +1535,7 @@ gtag('config','AW-17650633966');
  </details>
  <details>
  <summary>С чего начать, если я никогда не учился коучингу?</summary>
- <p>Начните с <b>бесплатной программы «Профессия коуч»</b>: три видео-урока о структуре коуч-сессии, запись демо-сессии с разбором и живой онлайн-тренинг, где вы проводите первую сессию сами. После неё станет понятно, ваша ли это профессия, — и тогда имеет смысл выбирать <a href="https://iakuban.com/icf-level-1/">аккредитованную ICF программу обучения (Level 1)</a> и планировать путь к ACC. Как проходит сама сессия — разобрали в <a href="https://iakuban.com/coach-session/">гиде о структуре коуч-сессии</a>.</p>
+ <p>Начните с <a href="https://iakuban.com/coaching-from-zero/">бесплатного курса «Введение в коучинг»</a>: три видео-урока о структуре коуч-сессии и запись демо-сессии с разбором. После него станет понятнее, ваша ли это профессия, — и тогда имеет смысл выбирать <a href="https://iakuban.com/icf-level-1/">аккредитованную ICF программу обучения (Level 1)</a> и планировать путь к ACC. Как проходит сама сессия — разобрали в <a href="https://iakuban.com/coach-session/">гиде о структуре коуч-сессии</a>.</p>
  </details>
  </div>
  <div class="faq-more">
@@ -1479,7 +1543,7 @@ gtag('config','AW-17650633966');
  <div class="t">Остался вопрос про путь к квалификации или программы?</div>
  <div class="s">Напишите нам, ответим лично</div>
  </div>
- <a class="btn btn-sm" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A7%D0%B8%D1%82%D0%B0%D1%8E%20%D0%B3%D0%B8%D0%B4%20%C2%AB%D0%9A%D0%B0%D0%BA%20%D1%81%D1%82%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BE%D1%83%D1%87%D0%B5%D0%BC%20ICF%C2%BB%2C%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81" target="_blank" rel="noopener">Написать в Telegram</a>
+ <a class="btn btn-sm" href="https://t.me/iakuban_team?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A7%D0%B8%D1%82%D0%B0%D1%8E%20%D0%B3%D0%B0%D0%B9%D0%B4%20%C2%AB%D0%9A%D0%B0%D0%BA%20%D1%81%D1%82%D0%B0%D1%82%D1%8C%20%D0%BA%D0%BE%D1%83%D1%87%D0%B5%D0%BC%20ICF%C2%BB%2C%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81" target="_blank" rel="noopener">Написать в Telegram</a>
  </div>
  </div>
 </section>
@@ -1496,7 +1560,7 @@ gtag('config','AW-17650633966');
  <div class="foot-col">
  <b>Академия</b>
  <a href="https://iakuban.com/coaching-from-zero/">Введение в коучинг</a><br>
- <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a><br>
+ <a href="https://iakuban.com/coaching-as-a-business/">Коучинг для жизни и бизнеса</a><br>
  <a href="https://iakuban.com/icf-level-1/">Магия и наука коучинга: аккредитация ICF, Level 1</a><br>
  <a href="https://iakuban.com/icf-level-2/">Путь Алхимика: аккредитация ICF, Level 2</a>
  </div>
@@ -1513,7 +1577,8 @@ gtag('config','AW-17650633966');
  <div class="foot-col">
  <b>Юридическая информация</b>
  <a href="https://iakuban.com/legal/privacy-policy">Политика конфиденциальности</a><br>
- <a href="https://iakuban.com/legal/offer-agreement">Договор оферты</a><br>
+ <a href="https://iakuban.com/legal/education-offer">Оферта на обучение</a><br>
+ <a href="https://iakuban.com/legal/offer-agreement">Договор оферты на предоставление услуг платформы</a><br>
  <a href="https://iakuban.com/legal/terms-of-use">Условия использования</a><br>
  <a href="https://iakuban.com/legal/code-of-conduct">Кодекс поведения для коучей</a>
  </div>
